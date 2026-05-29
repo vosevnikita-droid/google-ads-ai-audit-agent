@@ -1,0 +1,9 @@
+# Google Ads API client — official Python library
+# https://developers.google.com/google-ads/api/docs/client-libs/python
+google-ads>=24.1.0
+
+# Data validation (used for future extension of config/models)
+pydantic>=2.0.0
+
+# Standard library modules used (included for documentation purposes):
+#   argparse, dataclasses, datetime, os, pathlib, sys, time — stdlib, no install needed

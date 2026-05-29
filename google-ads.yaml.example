@@ -1,0 +1,52 @@
+# google-ads.yaml.example
+# ========================
+# Copy this file to google-ads.yaml and fill in your real values.
+# NEVER commit google-ads.yaml to version control (it is in .gitignore).
+#
+# How to obtain each value:
+#
+#   developer_token:
+#     - Sign in to your Google Ads Manager Account (MCC).
+#     - Go to Tools & Settings → API Center.
+#     - Apply for Basic Access (or use Test Account access for development).
+#     - Copy the token shown there.
+#     - Docs: https://developers.google.com/google-ads/api/docs/first-call/dev-token
+#
+#   client_id / client_secret:
+#     - Open Google Cloud Console: https://console.cloud.google.com/
+#     - Create a project (or select an existing one).
+#     - Enable the "Google Ads API" in APIs & Services → Library.
+#     - Go to APIs & Services → Credentials → Create Credentials → OAuth 2.0 Client ID.
+#     - Application type: Desktop app.
+#     - Download the JSON — client_id and client_secret are inside.
+#     - Docs: https://developers.google.com/google-ads/api/docs/oauth/cloud-project
+#
+#   refresh_token:
+#     - Run the OAuth2 flow once to exchange an auth code for a refresh token.
+#     - Use the helper script from the google-ads-python library:
+#         python -m google.ads.googleads.oauth2_flow --client_id YOUR_ID \
+#             --client_secret YOUR_SECRET --scopes https://www.googleapis.com/auth/adwords
+#     - Or use the generate_user_credentials example:
+#         https://github.com/googleads/google-ads-python/blob/main/examples/authentication/generate_user_credentials.py
+#     - Docs: https://developers.google.com/google-ads/api/docs/oauth/playground
+#
+#   login_customer_id:
+#     - The 10-digit ID of your Manager Account (MCC), digits only, no dashes.
+#     - Find it in the top-right corner of the Google Ads UI, or in account settings.
+#     - Required when accessing sub-accounts through a manager account.
+#     - Omit (or leave blank) if you have a standalone (non-manager) account.
+#
+# ---------------------------------------------------------------------------
+
+developer_token: "YOUR_DEVELOPER_TOKEN_HERE"
+
+client_id: "YOUR_CLIENT_ID.apps.googleusercontent.com"
+client_secret: "YOUR_CLIENT_SECRET_HERE"
+refresh_token: "YOUR_REFRESH_TOKEN_HERE"
+
+# Manager Account (MCC) ID — digits only, no dashes
+login_customer_id: "YOUR_LOGIN_CUSTOMER_ID_10_DIGITS"
+
+# Optional: set logging level. Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+# logging:
+#   level: "WARNING"
